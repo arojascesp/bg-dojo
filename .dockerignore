@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+*.log
+.git
+.gitignore
+.agents
+.gemini
+*.md
+docker-compose.yml
+Dockerfile
+.dockerignore

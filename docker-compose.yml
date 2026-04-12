@@ -1,0 +1,53 @@
+version: "3.9"
+
+services:
+  # ── MySQL Database ──────────────────────────────
+  db:
+    image: mysql:8.4
+    container_name: dojo-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootsecret}
+      MYSQL_DATABASE: ${DB_NAME:-dojo_db}
+      MYSQL_USER: ${DB_USER:-dojo_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - dojo_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-rootsecret}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - dojo-network
+
+  # ── API Application ────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dojo-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Override DB_HOST to point to the Docker service name
+      DB_HOST: db
+    ports:
+      - "${PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - dojo-network
+
+volumes:
+  dojo_mysql_data:
+    driver: local
+
+networks:
+  dojo-network:
+    driver: bridge

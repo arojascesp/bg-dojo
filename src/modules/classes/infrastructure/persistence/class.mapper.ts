@@ -1,0 +1,70 @@
+import { RowDataPacket } from 'mysql2';
+import { Class, RecurrenceRule } from '../../domain/class.entity.js';
+import { ClassType, RecurrenceFrequency, DayOfWeek } from '../../domain/class.types.js';
+
+interface ClassRow extends RowDataPacket {
+  id: string;
+  title: string;
+  discipline_id: string;
+  instructor_id: string;
+  capacity: number;
+  min_membership_tier_id: string | null;
+  class_type: string;
+  is_active: number;
+  location: string | null;
+  notes: string | null;
+  created_by: string;
+  created_at: Date;
+  updated_at: Date;
+  // Recurrence rule fields (from join)
+  rule_id: string | null;
+  frequency: string | null;
+  days_of_week: string | null; // JSON string
+  start_time: string | null;   // HH:mm:ss
+  duration_minutes: number | null;
+  start_date: Date | null;
+  end_date: Date | null;
+}
+
+export { ClassRow };
+
+export class ClassMapper {
+  static toDomain(row: ClassRow): Class {
+    let recurrence: RecurrenceRule | null = null;
+
+    if (row.rule_id) {
+			const days_of_week = row.days_of_week as DayOfWeek[]
+      recurrence = RecurrenceRule.reconstitute(
+        row.rule_id,
+        {
+          frequency: row.frequency as RecurrenceFrequency,
+          daysOfWeek: days_of_week,
+          startDate: row.start_date!,
+          endDate: row.end_date,
+        },
+        row.created_at, // Using parent timestamps for simplicity in this version
+        row.created_at,
+      );
+    }
+
+    return Class.reconstitute(
+      row.id,
+      {
+        title: row.title,
+        disciplineId: row.discipline_id,
+        instructorId: row.instructor_id,
+        capacity: row.capacity,
+        minMembershipTierId: row.min_membership_tier_id,
+        classType: row.class_type as ClassType,
+        isActive: row.is_active === 1,
+        location: row.location,
+        notes: row.notes,
+        createdBy: row.created_by,
+        recurrenceRule: recurrence,
+        refundWindowHours: 2, // Default for now as it's not in DB
+      },
+      row.created_at,
+      row.updated_at,
+    );
+  }
+}

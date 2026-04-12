@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS _migrations_marker_005 (id INT);
+
+ALTER TABLE membership_tiers
+ADD COLUMN tokens_per_renewal INT NOT NULL DEFAULT 0,
+ADD COLUMN is_unlimited BOOLEAN NOT NULL DEFAULT FALSE;
+
+ALTER TABLE users
+ADD COLUMN token_balance INT NOT NULL DEFAULT 0,
+ADD COLUMN has_unlimited_tokens BOOLEAN NOT NULL DEFAULT FALSE,
+ADD COLUMN tokens_expire_at DATETIME;
+
+ALTER TABLE classes
+ADD COLUMN refund_window_hours INT NOT NULL DEFAULT 2;
+
+ALTER TABLE enrollments
+ADD COLUMN token_refunded BOOLEAN NOT NULL DEFAULT FALSE;
