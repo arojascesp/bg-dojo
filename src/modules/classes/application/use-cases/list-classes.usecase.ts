@@ -23,8 +23,6 @@ export class ListClassesUseCase {
       recurrence: c.recurrenceRule ? {
         frequency: c.recurrenceRule.frequency,
         daysOfWeek: c.recurrenceRule.daysOfWeek,
-        startTime: c.recurrenceRule.startTime,
-        durationMinutes: c.recurrenceRule.durationMinutes,
         startDate: c.recurrenceRule.startDate.toISOString(),
         endDate: c.recurrenceRule.endDate?.toISOString(),
       } : null,

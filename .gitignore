@@ -3,6 +3,13 @@ dist/
 .env
 *.log
 wordlist.txt
+<<<<<<< HEAD
 .agents
 .claude
 INSTALL.md
+=======
+.env.example
+.vscode/
+bg-dojo-postman_collection.json
+decrypt-hash.js
+>>>>>>> cf7ec34 (Add update class endpoint)

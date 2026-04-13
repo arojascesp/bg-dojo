@@ -8,7 +8,7 @@ import { ClassesController } from './classes.controller.js';
 import { validate } from '../../../../shared/infrastructure/http/validate.middleware.js';
 import { authenticate } from '../../../../shared/infrastructure/auth/jwt.middleware.js';
 import { authorize } from '../../../../shared/infrastructure/auth/roles.guard.js';
-import { createClassSchema, listClassesQuerySchema } from './classes.schema.js';
+import { createClassSchema, updateClassSchema, listClassesQuerySchema } from './classes.schema.js';
 
 const router = Router();
 
@@ -21,7 +21,8 @@ const service = new ClassesService(classRepo, disciplineRepo, userRepo);
 const ctrl    = new ClassesController(service);
 
 // ── Routes ────────────────────────────────────────────────
-router.get('/', authenticate, validate(listClassesQuerySchema), ctrl.findAll);
-router.post('/', authenticate, authorize('ADMIN'), validate(createClassSchema), ctrl.create);
+router.get('/',    authenticate, validate(listClassesQuerySchema), ctrl.findAll);
+router.post('/',   authenticate, authorize('ADMIN'), validate(createClassSchema), ctrl.create);
+router.patch('/:id', authenticate, authorize('ADMIN'), validate(updateClassSchema), ctrl.update);
 
 export { router as classesRouter };

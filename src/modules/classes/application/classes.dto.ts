@@ -20,6 +20,19 @@ export interface CreateClassDto {
   recurrence?: RecurrenceRuleDto;
 }
 
+export interface UpdateClassDto {
+  title?: string;
+  disciplineId?: string;
+  instructorId?: string;
+  capacity?: number;
+  minMembershipTierId?: string | null;
+  classType?: ClassType;
+  isActive?: boolean;
+  location?: string | null;
+  notes?: string | null;
+  recurrence?: RecurrenceRuleDto | null;
+}
+
 export interface ClassResponseDto {
   id: string;
   title: string;

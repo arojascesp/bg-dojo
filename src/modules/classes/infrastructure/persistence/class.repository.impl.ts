@@ -5,6 +5,10 @@ import { ClassMapper, ClassRow } from './class.mapper.js';
 
 export class ClassRepositoryImpl implements IClassRepository {
   constructor(private readonly pool: Pool) {}
+<<<<<<< HEAD
+=======
+
+>>>>>>> cf7ec34 (Add update class endpoint)
 
   async findAll(filters?: { disciplineId?: string; instructorId?: string; activeOnly?: boolean }): Promise<Class[]> {
     let query = `
@@ -31,7 +35,6 @@ export class ClassRepositoryImpl implements IClassRepository {
     query += ' ORDER BY c.created_at DESC';
 
     const [rows] = await this.pool.execute<ClassRow[]>(query, params);
-		console.log({rows_days_of_week: rows.map(r => r.days_of_week), type: typeof rows[0].days_of_week})
     return rows.map((row) => ClassMapper.toDomain(row));
   }
 
@@ -53,8 +56,6 @@ export class ClassRepositoryImpl implements IClassRepository {
              r.id as rule_id,
 						 r.frequency,
 						 r.days_of_week,
-						 r.start_time,
-						 r.duration_minutes,
 						 r.start_date,
 						 r.end_date
       FROM classes c
@@ -97,7 +98,6 @@ export class ClassRepositoryImpl implements IClassRepository {
       // 2. Insert Recurrence Rule if exists
       if (classEntity.recurrenceRule) {
         const rule = classEntity.recurrenceRule;
-				console.log({rules: rule.daysOfWeek})
         await connection.execute<ResultSetHeader>(
           `INSERT INTO recurrence_rules (
             id, class_id, frequency, days_of_week, start_date, end_date, created_at

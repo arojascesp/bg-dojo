@@ -67,4 +67,13 @@ export class Class extends BaseEntity<ClassProps> {
   static reconstitute(id: string, props: ClassProps, createdAt: Date, updatedAt: Date): Class {
     return new Class(props, id, createdAt, updatedAt);
   }
+
+  update(changes: Partial<Omit<ClassProps, 'createdBy'>>): Class {
+    return new Class(
+      { ...this.props, ...changes },
+      this.id,
+      this.createdAt,
+      new Date(),
+    );
+  }
 }
