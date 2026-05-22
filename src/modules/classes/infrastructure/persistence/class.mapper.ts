@@ -33,16 +33,18 @@ export class ClassMapper {
     let recurrence: RecurrenceRule | null = null;
 
     if (row.rule_id) {
-			const days_of_week = row.days_of_week as DayOfWeek[]
+      const daysOfWeek = row.days_of_week ? JSON.parse(row.days_of_week) as DayOfWeek[] : [];
       recurrence = RecurrenceRule.reconstitute(
         row.rule_id,
         {
           frequency: row.frequency as RecurrenceFrequency,
-          daysOfWeek: days_of_week,
+          daysOfWeek,
+          startTime: row.start_time ?? '00:00',
+          durationMinutes: row.duration_minutes ?? 60,
           startDate: row.start_date!,
           endDate: row.end_date,
         },
-        row.created_at, // Using parent timestamps for simplicity in this version
+        row.created_at,
         row.created_at,
       );
     }

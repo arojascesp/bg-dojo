@@ -1,12 +1,11 @@
-import { 
-  addDays, 
-  isBefore, 
-  isAfter, 
-  parseISO, 
-  format, 
-  getDay, 
-  addMinutes, 
-  isSameDay 
+import {
+  addDays,
+  isBefore,
+  isAfter,
+  parseISO,
+  getDay,
+  addMinutes,
+  isSameDay
 } from 'date-fns';
 import { ISessionRepository } from '../domain/session.repository.js';
 import { IClassRepository } from '../../classes/domain/class.repository.js';

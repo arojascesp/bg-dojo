@@ -4,6 +4,8 @@ import { ClassType, RecurrenceFrequency, DayOfWeek } from './class.types.js';
 export interface RecurrenceRuleProps {
   frequency: RecurrenceFrequency;
   daysOfWeek: DayOfWeek[];
+  startTime: string;
+  durationMinutes: number;
   startDate: Date;
   endDate: Date | null;
 }
@@ -11,6 +13,8 @@ export interface RecurrenceRuleProps {
 export class RecurrenceRule extends BaseEntity<RecurrenceRuleProps> {
   get frequency(): RecurrenceFrequency { return this.props.frequency; }
   get daysOfWeek(): DayOfWeek[] { return this.props.daysOfWeek; }
+  get startTime(): string { return this.props.startTime; }
+  get durationMinutes(): number { return this.props.durationMinutes; }
   get startDate(): Date { return this.props.startDate; }
   get endDate(): Date | null { return this.props.endDate; }
 

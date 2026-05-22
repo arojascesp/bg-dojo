@@ -3,3 +3,6 @@ dist/
 .env
 *.log
 wordlist.txt
+.agents
+.claude
+INSTALL.md

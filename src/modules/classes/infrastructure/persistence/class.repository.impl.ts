@@ -5,20 +5,11 @@ import { ClassMapper, ClassRow } from './class.mapper.js';
 
 export class ClassRepositoryImpl implements IClassRepository {
   constructor(private readonly pool: Pool) {}
-	findById(id: string): Promise<Class | null> {
-		throw new Error('Method not implemented.');
-	}
-	save(classEntity: Class): Promise<void> {
-		throw new Error('Method not implemented.');
-	}
-	update(classEntity: Class): Promise<void> {
-		throw new Error('Method not implemented.');
-	}
 
   async findAll(filters?: { disciplineId?: string; instructorId?: string; activeOnly?: boolean }): Promise<Class[]> {
     let query = `
       SELECT c.*,
-	   r.id as rule_id, r.frequency, r.days_of_week, r.start_date, r.end_date
+	   r.id as rule_id, r.frequency, r.days_of_week, r.start_time, r.duration_minutes, r.start_date, r.end_date
       FROM classes c
       LEFT JOIN recurrence_rules r ON c.id = r.class_id
       WHERE 1=1
@@ -165,7 +156,7 @@ export class ClassRepositoryImpl implements IClassRepository {
         await connection.execute<ResultSetHeader>(
           `INSERT INTO recurrence_rules (
             id, class_id, frequency, days_of_week, start_date, end_date, created_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
           [
             rule.id,
             classEntity.id,
