@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "tsc --noEmit",
-    "seed": "tsx src/shared/infrastructure/database/seed.ts"
+    "seed": "tsx src/shared/infrastructure/database/seed.ts",
+    "migration": "tsx src/shared/infrastructure/database/migration.ts"
   },
   "keywords": [],
   "author": "",

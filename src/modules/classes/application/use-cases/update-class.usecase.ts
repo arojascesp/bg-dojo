@@ -43,6 +43,7 @@ export class UpdateClassUseCase {
         daysOfWeek: dto.recurrence.daysOfWeek,
         startDate: new Date(dto.recurrence.startDate),
         endDate: dto.recurrence.endDate ? new Date(dto.recurrence.endDate) : null,
+        duration: dto.recurrence.duration,
       });
     }
 
@@ -79,6 +80,7 @@ export class UpdateClassUseCase {
         daysOfWeek: updated.recurrenceRule.daysOfWeek,
         startDate: updated.recurrenceRule.startDate.toISOString(),
         endDate: updated.recurrenceRule.endDate?.toISOString(),
+        duration: updated.recurrenceRule.duration,
       } : null,
       createdAt: updated.createdAt.toISOString(),
       updatedAt: updated.updatedAt.toISOString(),

@@ -13,7 +13,11 @@ export class ClassRepositoryImpl implements IClassRepository {
   async findAll(filters?: { disciplineId?: string; instructorId?: string; activeOnly?: boolean }): Promise<Class[]> {
     let query = `
       SELECT c.*,
+<<<<<<< HEAD
 	   r.id as rule_id, r.frequency, r.days_of_week, r.start_time, r.duration_minutes, r.start_date, r.end_date
+=======
+	   r.id as rule_id, r.frequency, r.days_of_week, r.start_date, r.end_date, r.duration
+>>>>>>> f564d09 (rc 1.0.0)
       FROM classes c
       LEFT JOIN recurrence_rules r ON c.id = r.class_id
       WHERE 1=1
@@ -57,7 +61,8 @@ export class ClassRepositoryImpl implements IClassRepository {
 						 r.frequency,
 						 r.days_of_week,
 						 r.start_date,
-						 r.end_date
+						 r.end_date,
+						 r.duration
       FROM classes c
       LEFT JOIN recurrence_rules r ON c.id = r.class_id
       WHERE c.id = ?
@@ -100,8 +105,8 @@ export class ClassRepositoryImpl implements IClassRepository {
         const rule = classEntity.recurrenceRule;
         await connection.execute<ResultSetHeader>(
           `INSERT INTO recurrence_rules (
-            id, class_id, frequency, days_of_week, start_date, end_date, created_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+            id, class_id, frequency, days_of_week, start_date, end_date, duration, created_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             rule.id,
             classEntity.id,
@@ -109,6 +114,7 @@ export class ClassRepositoryImpl implements IClassRepository {
             JSON.stringify(rule.daysOfWeek),
             rule.startDate,
             rule.endDate,
+            rule.duration,
             rule.createdAt,
           ],
         );
@@ -155,8 +161,8 @@ export class ClassRepositoryImpl implements IClassRepository {
         await connection.execute('DELETE FROM recurrence_rules WHERE class_id = ?', [classEntity.id]);
         await connection.execute<ResultSetHeader>(
           `INSERT INTO recurrence_rules (
-            id, class_id, frequency, days_of_week, start_date, end_date, created_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+            id, class_id, frequency, days_of_week, start_date, end_date, duration, created_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             rule.id,
             classEntity.id,
@@ -164,6 +170,7 @@ export class ClassRepositoryImpl implements IClassRepository {
             JSON.stringify(rule.daysOfWeek),
             rule.startDate,
             rule.endDate,
+            rule.duration,
             rule.createdAt,
           ],
         );

@@ -34,6 +34,7 @@ export class CreateClassUseCase {
         daysOfWeek: dto.recurrence.daysOfWeek,
         startDate: new Date(dto.recurrence.startDate),
         endDate: dto.recurrence.endDate ? new Date(dto.recurrence.endDate) : null,
+        duration: dto.recurrence.duration,
       });
     }
 
@@ -69,6 +70,7 @@ export class CreateClassUseCase {
         daysOfWeek: recurrence.daysOfWeek,
         startDate: recurrence.startDate.toISOString(),
         endDate: recurrence.endDate?.toISOString(),
+        duration: recurrence.duration,
       } : null,
       createdAt: classEntity.createdAt.toISOString(),
       updatedAt: classEntity.updatedAt.toISOString(),

@@ -6,6 +6,7 @@ const recurrenceSchema = z.object({
   daysOfWeek: z.array(z.nativeEnum(DayOfWeek)).min(1),
   startDate: z.string().datetime(),
   endDate: z.string().datetime().optional(),
+  duration: z.string().min(1),
 });
 
 export const createClassSchema = z.object({

@@ -5,6 +5,7 @@ export interface RecurrenceRuleDto {
   daysOfWeek: DayOfWeek[];
   startDate: string;
   endDate?: string;
+  duration: string;
 }
 
 export interface CreateClassDto {

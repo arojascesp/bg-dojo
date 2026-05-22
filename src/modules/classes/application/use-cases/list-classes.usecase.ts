@@ -25,6 +25,7 @@ export class ListClassesUseCase {
         daysOfWeek: c.recurrenceRule.daysOfWeek,
         startDate: c.recurrenceRule.startDate.toISOString(),
         endDate: c.recurrenceRule.endDate?.toISOString(),
+        duration: c.recurrenceRule.duration,
       } : null,
       createdAt: c.createdAt.toISOString(),
       updatedAt: c.updatedAt.toISOString(),

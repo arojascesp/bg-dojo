@@ -22,6 +22,7 @@ interface ClassRow extends RowDataPacket {
   days_of_week: string | null; // JSON string from DB
   start_date: Date | null;
   end_date: Date | null;
+  duration: string | null;
 }
 
 export { ClassRow };
@@ -54,6 +55,7 @@ export class ClassMapper {
 >>>>>>> cf7ec34 (Add update class endpoint)
           startDate: row.start_date!,
           endDate: row.end_date,
+          duration: row.duration ?? '',
         },
         row.created_at,
         row.created_at,

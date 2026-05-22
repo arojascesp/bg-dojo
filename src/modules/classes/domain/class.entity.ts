@@ -8,6 +8,7 @@ export interface RecurrenceRuleProps {
   durationMinutes: number;
   startDate: Date;
   endDate: Date | null;
+  duration: string;
 }
 
 export class RecurrenceRule extends BaseEntity<RecurrenceRuleProps> {
@@ -17,6 +18,7 @@ export class RecurrenceRule extends BaseEntity<RecurrenceRuleProps> {
   get durationMinutes(): number { return this.props.durationMinutes; }
   get startDate(): Date { return this.props.startDate; }
   get endDate(): Date | null { return this.props.endDate; }
+  get duration(): string { return this.props.duration; }
 
   static create(props: RecurrenceRuleProps): RecurrenceRule {
     return new RecurrenceRule(props);
