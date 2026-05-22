@@ -32,27 +32,15 @@ export class ClassMapper {
     let recurrence: RecurrenceRule | null = null;
 
     if (row.rule_id) {
-<<<<<<< HEAD
-      const daysOfWeek = row.days_of_week ? JSON.parse(row.days_of_week) as DayOfWeek[] : [];
-=======
-      // MySQL returns JSON columns as already-parsed objects in some drivers,
-      // but as strings in others — handle both cases safely.
       const rawDays = typeof row.days_of_week === 'string'
         ? (JSON.parse(row.days_of_week) as DayOfWeek[])
         : (row.days_of_week as unknown as DayOfWeek[]);
 
->>>>>>> cf7ec34 (Add update class endpoint)
       recurrence = RecurrenceRule.reconstitute(
         row.rule_id,
         {
           frequency: row.frequency as RecurrenceFrequency,
-<<<<<<< HEAD
-          daysOfWeek,
-          startTime: row.start_time ?? '00:00',
-          durationMinutes: row.duration_minutes ?? 60,
-=======
           daysOfWeek: rawDays,
->>>>>>> cf7ec34 (Add update class endpoint)
           startDate: row.start_date!,
           endDate: row.end_date,
           duration: row.duration ?? '',

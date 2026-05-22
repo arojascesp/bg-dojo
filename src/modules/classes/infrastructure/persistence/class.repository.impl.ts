@@ -5,19 +5,11 @@ import { ClassMapper, ClassRow } from './class.mapper.js';
 
 export class ClassRepositoryImpl implements IClassRepository {
   constructor(private readonly pool: Pool) {}
-<<<<<<< HEAD
-=======
-
->>>>>>> cf7ec34 (Add update class endpoint)
 
   async findAll(filters?: { disciplineId?: string; instructorId?: string; activeOnly?: boolean }): Promise<Class[]> {
     let query = `
       SELECT c.*,
-<<<<<<< HEAD
-	   r.id as rule_id, r.frequency, r.days_of_week, r.start_time, r.duration_minutes, r.start_date, r.end_date
-=======
 	   r.id as rule_id, r.frequency, r.days_of_week, r.start_date, r.end_date, r.duration
->>>>>>> f564d09 (rc 1.0.0)
       FROM classes c
       LEFT JOIN recurrence_rules r ON c.id = r.class_id
       WHERE 1=1
